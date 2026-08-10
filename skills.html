@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills | Sampada Tiwari - Software Engineer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0F172A;
+            --bg-secondary: #0B1220;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --accent: #7CFF9B;
+            --accent-soft: #6EE7A0;
+            --glass-bg: rgba(15, 23, 42, 0.42);
+            --glass-border: rgba(148, 163, 184, 0.14);
+            --glass-shadow: rgba(0, 0, 0, 0.18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Background Grid */
+        .background-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                linear-gradient(rgba(124, 255, 155, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124, 255, 155, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Floating Code Snippets */
+        .floating-code {
+            position: fixed;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            opacity: 0.4;
+            z-index: 1;
+            pointer-events: none;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .floating-code:nth-child(1) {
+            top: 18%;
+            left: 6%;
+            animation-delay: 0s;
+        }
+
+        .floating-code:nth-child(2) {
+            top: 55%;
+            right: 8%;
+            animation-delay: 5s;
+        }
+
+        .floating-code:nth-child(3) {
+            bottom: 22%;
+            left: 10%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(-10px) translateX(-5px); }
+            75% { transform: translateY(-25px) translateX(15px); }
+        }
+
+        /* ============================================ */
+        /* NAVIGATION - DESKTOP + MOBILE RESPONSIVE    */
+        /* ============================================ */
+        .navbar {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 4rem);
+            max-width: 1400px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 0.75rem 2rem;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            top: 0;
+            border-radius: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        .navbar .container-fluid {
+            padding: 0;
+        }
+
+        .navbar-brand {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--text-primary) !important;
+            font-size: 1.05rem;
+            text-decoration: none;
+        }
+
+        .navbar-brand span {
+            color: var(--accent);
+        }
+
+        /* Desktop nav links */
+        .navbar-nav {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 0.25rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin: 0 0.5rem;
+            padding: 0.5rem 0.75rem !important;
+            transition: all 0.3s ease;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-primary) !important;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 1.5rem);
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .btn-resume {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .btn-resume:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Hamburger Toggler */
+        .navbar-toggler {
+            border: 1px solid var(--glass-border);
+            padding: 0.4rem 0.6rem;
+            background: transparent;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(124, 255, 155, 0.25);
+            outline: none;
+        }
+
+        .navbar-toggler:hover {
+            border-color: var(--accent);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28124, 255, 155, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            padding: 10rem 2rem 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .page-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            line-height: 1.4;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .page-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-heading {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(124, 255, 155, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            opacity: 0.7;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .card-playful-line {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-style: italic;
+            margin-top: 1.5rem;
+            opacity: 0.7;
+        }
+
+        /* Tech Pills */
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tech-pill {
+            position: relative;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tech-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .tech-pill-tooltip {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .tech-pill:hover .tech-pill-tooltip {
+            opacity: 1;
+            bottom: calc(100% + 15px);
+        }
+
+        /* Git Easter Egg */
+        .git-easter-egg {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+        }
+
+        .git-easter-egg .prompt {
+            color: var(--accent);
+        }
+
+        .git-easter-egg .output {
+            color: var(--text-secondary);
+            margin-left: 0.5rem;
+        }
+
+        /* Core Concepts */
+        .core-concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .concept-item {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .concept-item:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Workflow Diagram */
+        .workflow-container {
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-top: 2rem;
+        }
+
+        .workflow-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .workflow-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .workflow-node {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            padding: 1.25rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 300px;
+            max-width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .workflow-node:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .workflow-node-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .workflow-node-tech {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .workflow-connector {
+            width: 2px;
+            height: 30px;
+            background: var(--accent);
+            margin: 0;
+        }
+
+        /* Currently Learning */
+        .learning-card {
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .learning-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .learning-content {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .learning-tech {
+            display: inline-block;
+            background: rgba(124, 255, 155, 0.1);
+            border: 1px solid rgba(124, 255, 155, 0.3);
+            padding: 0.5rem 1.5rem;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .learning-note {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-top: 1rem;
+        }
+
+        /* Superpower */
+        .superpower-section {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .superpower-heading {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .superpower-word {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 2rem;
+        }
+
+        .superpower-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Terminal Stats */
+        .terminal-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .terminal-header {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            gap: 1rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            min-width: 120px;
+            flex-shrink: 0;
+        }
+
+        .stat-bar {
+            display: flex;
+            gap: 3px;
+            flex-wrap: wrap;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .stat-block {
+            width: 15px;
+            height: 15px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .stat-block.empty {
+            background: rgba(148, 163, 184, 0.1);
+        }
+
+        .terminal-status {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .terminal-status .label {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .terminal-status .value {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .terminal-status .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* Git Commit Easter Egg */
+        .git-commit-section {
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 700px;
+            margin: 3rem auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .git-line {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .git-prompt {
+            color: var(--accent);
+        }
+
+        .git-output {
+            color: var(--text-secondary);
+            margin-left: 1rem;
+        }
+
+        .git-comment {
+            color: var(--text-secondary);
+            font-style: italic;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        /* Final Line */
+        .final-line {
+            text-align: center;
+            padding: 4rem 2rem 6rem;
+        }
+
+        .final-heading {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .final-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            color: var(--accent);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================ */
+        /* RESPONSIVE - TABLET                          */
+        /* ============================================ */
+        @media (max-width: 991px) {
+            .navbar {
+                width: calc(100% - 2rem);
+                padding: 0.75rem 1.25rem;
+            }
+
+            /* Mobile menu styles */
+            .navbar-collapse {
+                background: rgba(15, 23, 42, 0.95);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                border: 1px solid var(--glass-border);
+                border-radius: 16px;
+                margin-top: 0.75rem;
+                padding: 1.25rem;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            }
+
+            .navbar.scrolled .navbar-collapse {
+                background: rgba(11, 18, 32, 0.98);
+            }
+
+            .navbar-nav {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.25rem;
+                width: 100%;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 0.85rem 1rem !important;
+                margin: 0 !important;
+                border-radius: 10px;
+                transition: all 0.25s ease;
+            }
+
+            .nav-link:hover {
+                background: rgba(124, 255, 155, 0.08);
+                color: var(--accent) !important;
+            }
+
+            .nav-link.active {
+                background: rgba(124, 255, 155, 0.12);
+                color: var(--accent) !important;
+            }
+
+            .nav-link.active::after {
+                display: none;
+            }
+
+            .btn-resume {
+                display: block;
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+                margin-top: 0.75rem;
+                padding: 0.75rem 1rem;
+            }
+
+            .page-header {
+                padding: 7rem 1.5rem 3rem;
+                min-height: auto;
+            }
+        }
+
+        /* ============================================ */
+        /* RESPONSIVE - MOBILE                          */
+        /* ============================================ */
+        @media (max-width: 768px) {
+            .navbar {
+                width: calc(100% - 1.5rem);
+                padding: 0.65rem 1rem;
+                top: 0.75rem;
+            }
+
+            .navbar.scrolled {
+                top: 0;
+                padding: 0.65rem 1rem;
+            }
+
+            .navbar-brand {
+                font-size: 0.95rem;
+            }
+
+            .navbar-toggler {
+                padding: 0.35rem 0.55rem;
+            }
+
+            .navbar-toggler-icon {
+                width: 1.3rem;
+                height: 1.3rem;
+            }
+
+            .navbar-collapse {
+                margin-top: 0.65rem;
+                padding: 1rem;
+            }
+
+            section {
+                padding: 3rem 1.25rem;
+            }
+
+            .page-header {
+                padding: 6rem 1rem 2.5rem;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+                margin-bottom: 1.25rem;
+            }
+
+            .page-subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .page-description {
+                font-size: 0.95rem;
+                margin-bottom: 2rem;
+            }
+
+            .status-badge {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.85rem;
+            }
+
+            .glass-card {
+                padding: 1.5rem;
+                border-radius: 18px;
+            }
+
+            .card-title {
+                font-size: 1.4rem;
+            }
+
+            .card-description {
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .tech-grid {
+                gap: 0.6rem;
+            }
+
+            .tech-pill {
+                padding: 0.55rem 1.1rem;
+                font-size: 0.82rem;
+                border-radius: 10px;
+            }
+
+            .tech-pill-tooltip {
+                display: none;
+            }
+
+            .core-concepts-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            .concept-item {
+                padding: 0.85rem 0.5rem;
+                font-size: 0.85rem;
+                border-radius: 10px;
+            }
+
+            .workflow-container {
+                padding: 1.75rem 1rem;
+                border-radius: 18px;
+            }
+
+            .workflow-node {
+                min-width: 0;
+                width: 100%;
+                padding: 1rem 1.25rem;
+                border-radius: 10px;
+            }
+
+            .workflow-node-title {
+                font-size: 1rem;
+            }
+
+            .workflow-node-tech {
+                font-size: 0.75rem;
+                word-break: break-word;
+            }
+
+            .workflow-connector {
+                height: 24px;
+            }
+
+            .learning-card {
+                padding: 1.5rem 1.25rem;
+                border-radius: 18px;
+            }
+
+            .learning-title {
+                font-size: 1.1rem;
+            }
+
+            .learning-tech {
+                font-size: 0.9rem;
+                padding: 0.45rem 1.25rem;
+            }
+
+            .learning-note {
+                font-size: 0.85rem;
+            }
+
+            .superpower-section {
+                padding: 3rem 1rem;
+            }
+
+            .superpower-description {
+                font-size: 0.95rem;
+            }
+
+            .terminal-card {
+                padding: 1.5rem 1.25rem;
+                border-radius: 18px;
+            }
+
+            .terminal-header {
+                font-size: 0.95rem;
+                margin-bottom: 1.25rem;
+            }
+
+            .stat-row {
+                font-size: 0.78rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .stat-label {
+                min-width: 95px;
+                font-size: 0.78rem;
+            }
+
+            .stat-block {
+                width: 9px;
+                height: 9px;
+            }
+
+            .stat-bar {
+                gap: 2px;
+            }
+
+            .git-commit-section {
+                padding: 1.5rem 1.25rem;
+                border-radius: 18px;
+                font-size: 0.78rem;
+                margin: 2rem auto;
+            }
+
+            .git-line {
+                margin-bottom: 0.75rem;
+                word-break: break-word;
+            }
+
+            .git-output {
+                margin-left: 0.5rem;
+            }
+
+            .git-comment {
+                font-size: 0.82rem;
+            }
+
+            .final-line {
+                padding: 3rem 1rem 4rem;
+            }
+
+            .final-heading {
+                font-size: 1.3rem;
+            }
+
+            .final-tag {
+                font-size: 0.9rem;
+            }
+
+            .section-label {
+                font-size: 0.75rem;
+                letter-spacing: 1.5px;
+            }
+
+            .git-easter-egg {
+                font-size: 0.75rem;
+                padding: 0.85rem;
+                margin-top: 1.5rem;
+            }
+
+            .card-playful-line {
+                font-size: 0.78rem;
+                margin-top: 1rem;
+            }
+        }
+
+        /* Very small mobile */
+        @media (max-width: 420px) {
+            .navbar-brand {
+                font-size: 0.85rem;
+            }
+
+            .page-title {
+                font-size: 1.9rem;
+            }
+
+            .card-title {
+                font-size: 1.25rem;
+            }
+
+            .tech-pill {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.78rem;
+            }
+
+            .core-concepts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-label {
+                min-width: 80px;
+                font-size: 0.72rem;
+            }
+
+            .stat-block {
+                width: 7px;
+                height: 7px;
+            }
+
+            .workflow-node-tech {
+                font-size: 0.7rem;
+            }
+
+            .git-commit-section {
+                font-size: 0.72rem;
+            }
+
+            .superpower-word {
+                font-size: 2.8rem;
+            }
+        }
+
+        /* Hide floating code on mobile */
+        @media (max-width: 768px) {
+            .floating-code {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Grid -->
+    <div class="background-grid"></div>
+
+    <!-- Floating Code Snippets -->
+    <div class="floating-code">
+        // tools I use daily<br>
+        const stack = [];<br>
+        stack.push("everything");
+    </div>
+    <div class="floating-code">
+        import { curiosity } from<br>
+        &nbsp;&nbsp;'./developer';
+    </div>
+    <div class="floating-code">
+        $ npm install<br>
+        → installing knowledge...
+    </div>
+
+    <!-- Navigation - Mobile Responsive -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">&lt;Sampada Tiwari /&gt;</a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Me</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="skills.html">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Achievement.html">Achievements</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="projects.html">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Experience.html">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-header-content">
+            <h1 class="page-title">what I work with →</h1>
+            <p class="page-subtitle">"A lot of tools. One goal: build things that work."</p>
+            <p class="page-description">
+                My stack keeps evolving, but these are the technologies I currently use to turn ideas into real, working software.
+            </p>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                coding • learning • shipping
+            </div>
+        </div>
+    </div>
+
+    <!-- Programming Languages -->
+    <section>
+        <div class="section-container reveal">
+            <div class="glass-card">
+                <div class="card-number">01 /</div>
+                <h2 class="card-title">programming languages</h2>
+                <p class="card-description">The languages I use to turn ideas into logic.</p>
+                
+                <div class="tech-grid">
+                    <div class="tech-pill">
+                        JavaScript (ES6+)
+                        <div class="tech-pill-tooltip">making the browser do things</div>
+                    </div>
+                    <div class="tech-pill">
+                        Java
+                        <div class="tech-pill-tooltip">still solid when things need to be serious</div>
+                    </div>
+                    <div class="tech-pill">
+                        TypeScript
+                        <div class="tech-pill-tooltip">JavaScript, but with trust issues handled</div>
+                    </div>
+                    <div class="tech-pill">
+                        Python
+                        <div class="tech-pill-tooltip">my go-to for building, automating & experimenting</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Frontend -->
+    <section>
+        <div class="section-container reveal">
+            <div class="glass-card">
+                <div class="card-number">02 /</div>
+                <h2 class="card-title">frontend</h2>
+                <p class="card-description">Where logic meets pixels.</p>
+                
+                <div class="tech-grid">
+                    <div class="tech-pill">React.js</div>
+                    <div class="tech-pill">Next.js</div>
+                    <div class="tech-pill">HTML5</div>
+                    <div class="tech-pill">CSS3</div>
+                    <div class="tech-pill">Tailwind CSS</div>
+                </div>
+                
+                <p class="card-playful-line">making interfaces behave since... well, trying. :)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Backend -->
+    <section>
+        <div class="section-container reveal">
+            <div class="glass-card">
+                <div class="card-number">03 /</div>
+                <h2 class="card-title">backend</h2>
+                <p class="card-description">The part users don't see — but definitely notice when it breaks.</p>
+                
+                <div class="tech-grid">
+                    <div class="tech-pill" style="border-color: rgba(124, 255, 155, 0.3);">Node.js</div>
+                    <div class="tech-pill" style="border-color: rgba(124, 255, 155, 0.3);">RESTful API</div>
+                    <div class="tech-pill" style="border-color: rgba(124, 255, 155, 0.3);">FastAPI</div>
+                    <div class="tech-pill">Django</div>
+                    <div class="tech-pill">Spring Boot</div>
+                    <div class="tech-pill" style="border-color: rgba(124, 255, 155, 0.3);">Microservices</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database & DevOps -->
+    <section>
+        <div class="section-container reveal">
+            <div class="glass-card">
+                <div class="card-number">04 /</div>
+                <h2 class="card-title">database & devops</h2>
+                <p class="card-description">Containers, infrastructure, data and everything that keeps the thing running.</p>
+                
+                <div class="tech-grid">
+                    <div class="tech-pill">Docker</div>
+                    <div class="tech-pill">Terraform</div>
+                    <div class="tech-pill">Kafka</div>
+                    <div class="tech-pill">Kubernetes (Containers)</div>
+                    <div class="tech-pill">SQL Server</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools & Workflow -->
+    <section>
+        <div class="section-container reveal">
+            <div class="glass-card">
+                <div class="card-number">05 /</div>
+                <h2 class="card-title">tools & workflow</h2>
+                <p class="card-description">The tools that quietly keep the chaos organized.</p>
+                
+                <div class="tech-grid">
+                    <div class="tech-pill">Git (Version Control)</div>
+                    <div class="tech-pill">Visual Studio Code</div>
+                    <div class="tech-pill">IntelliJ IDEA</div>
+                    <div class="tech-pill">Maven</div>
+                    <div class="tech-pill">Gradle</div>
+                    <div class="tech-pill">Agile / Scrum</div>
+                </div>
+                
+                <div class="git-easter-egg">
+                    <div><span class="prompt">$</span> git status</div>
+                    <div class="output">working tree:</div>
+                    <div class="output" style="margin-left: 1rem;">probably fine.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Concepts -->
+    <section>
+        <div class="section-container reveal">
+            <div class="glass-card">
+                <div class="card-number">06 /</div>
+                <h2 class="card-title">core concepts</h2>
+                <p class="card-description">Because knowing the tools is one thing. Understanding what's happening underneath is another.</p>
+                
+                <div class="core-concepts-grid">
+                    <div class="concept-item">System Design</div>
+                    <div class="concept-item">Database Management System</div>
+                    <div class="concept-item">Operating System</div>
+                    <div class="concept-item">Linux (Basics)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Diagram -->
+    <section>
+        <div class="section-container reveal">
+            <div class="section-label">how the pieces fit together</div>
+            
+            <div class="workflow-container">
+                <div class="workflow-diagram">
+                    <div class="workflow-node">
+                        <div class="workflow-node-title">Frontend</div>
+                        <div class="workflow-node-tech">React / Next.js</div>
+                    </div>
+                    <div class="workflow-connector"></div>
+                    
+                    <div class="workflow-node">
+                        <div class="workflow-node-title">Backend</div>
+                        <div class="workflow-node-tech">Node.js / FastAPI / Django / Spring Boot</div>
+                    </div>
+                    <div class="workflow-connector"></div>
+                    
+                    <div class="workflow-node">
+                        <div class="workflow-node-title">APIs & Services</div>
+                        <div class="workflow-node-tech">REST / Microservices</div>
+                    </div>
+                    <div class="workflow-connector"></div>
+                    
+                    <div class="workflow-node">
+                        <div class="workflow-node-title">Data</div>
+                        <div class="workflow-node-tech">SQL Server</div>
+                    </div>
+                    <div class="workflow-connector"></div>
+                    
+                    <div class="workflow-node">
+                        <div class="workflow-node-title">Infrastructure</div>
+                        <div class="workflow-node-tech">Docker / Kubernetes / Terraform</div>
+                    </div>
+                    <div class="workflow-connector"></div>
+                    
+                    <div class="workflow-node">
+                        <div class="workflow-node-title">Version Control</div>
+                        <div class="workflow-node-tech">Git</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Currently Learning -->
+    <section>
+        <div class="section-container reveal">
+            <div class="section-label">everything is maintained. except this...</div>
+            
+            <div class="learning-card">
+                <h3 class="learning-title">Currently debugging →</h3>
+                <div class="learning-tech">SleepOS</div>
+                <p class="learning-note">Because developers maintain everything except their sleep cycle 👀</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Superpower -->
+    <section class="superpower-section reveal">
+        <div class="section-label">my actual superpower</div>
+        <div class="superpower-word">Curiosity.</div>
+        <p class="superpower-description">
+            I don't expect to know everything. I just like figuring things out — whether that's a new framework, a weird bug, or why something worked perfectly yesterday and refuses to work today.
+        </p>
+    </section>
+
+    <!-- Terminal Stats -->
+    <section>
+        <div class="section-container reveal">
+            <div class="terminal-card">
+                <div class="terminal-header">$ ./developer_stats</div>
+                
+                <div class="stat-row">
+                    <span class="stat-label">languages</span>
+                    <div class="stat-bar">
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-row">
+                    <span class="stat-label">frontend</span>
+                    <div class="stat-bar">
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-row">
+                    <span class="stat-label">backend</span>
+                    <div class="stat-bar">
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block empty"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-row">
+                    <span class="stat-label">devops</span>
+                    <div class="stat-bar">
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block empty"></div>
+                        <div class="stat-block empty"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-row">
+                    <span class="stat-label">system_design</span>
+                    <div class="stat-bar">
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block empty"></div>
+                        <div class="stat-block empty"></div>
+                        <div class="stat-block empty"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-row">
+                    <span class="stat-label">coffee</span>
+                    <div class="stat-bar">
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-row">
+                    <span class="stat-label">curiosity</span>
+                    <div class="stat-bar">
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-row">
+                    <span class="stat-label">sleep</span>
+                    <div class="stat-bar">
+                        <div class="stat-block"></div>
+                        <div class="stat-block"></div>
+                        <div class="stat-block empty"></div>
+                        <div class="stat-block empty"></div>
+                        <div class="stat-block empty"></div>
+                        <div class="stat-block empty"></div>
+                        <div class="stat-block empty"></div>
+                        <div class="stat-block empty"></div>
+                        <div class="stat-block empty"></div>
+                        <div class="stat-block empty"></div>
+                    </div>
+                </div>
+                
+                <div class="terminal-status">
+                    <div class="label">status:</div>
+                    <div class="value">
+                        <span class="dot"></span>
+                        still building
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Git Commit Easter Egg -->
+    <section>
+        <div class="section-container reveal">
+            <div class="git-commit-section">
+                <div class="git-line">
+                    <span class="git-prompt">$</span> git commit -m "just one small change"
+                </div>
+                <div class="git-line">
+                    <span class="git-output">...</span>
+                </div>
+                <div class="git-line">
+                    <span class="git-prompt">$</span> git commit -m "okay this time I'm done"
+                </div>
+                <div class="git-line">
+                    <span class="git-output">...</span>
+                </div>
+                <div class="git-line">
+                    <span class="git-prompt">$</span> git status
+                </div>
+                <div class="git-line">
+                    <span class="git-output">12 files changed</span>
+                </div>
+                <div class="git-comment">"We've all been there."</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Line -->
+    <section class="final-line reveal">
+        <h2 class="final-heading">"The stack changes. The curiosity doesn't."</h2>
+        <div class="final-tag">&lt;keep_building /&gt;</div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Reveal
+        const reveals = document.querySelectorAll('.reveal');
+        
+        function revealOnScroll() {
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Floating code animation variation
+        document.querySelectorAll('.floating-code').forEach((code, index) => {
+            code.style.animationDelay = `${index * 3}s`;
+        });
+
+        // Auto-close mobile menu when a nav link is clicked
+        const navbarCollapse = document.getElementById('mainNavbar');
+        const mobileNavLinks = document.querySelectorAll('#mainNavbar .nav-link, #mainNavbar .btn-resume');
+        
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navbarCollapse.classList.contains('show')) {
+                    const bsCollapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
+                    bsCollapse.hide();
+                }
+            });
+        });
+
+        // Close mobile menu on window resize to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 992 && navbarCollapse.classList.contains('show')) {
+                const bsCollapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
+                bsCollapse.hide();
+            }
+        });
+    </script>
+</body>
+</html>
